@@ -111,6 +111,8 @@ Créez un fichier `.env` à la racine:
 ```env
 # Database
 DATABASE_URL="postgresql://user:password@localhost:5432/fisafi"
+# Prisma migrations; use the direct URL for the same database.
+DIRECT_URL="postgresql://user:password@localhost:5432/fisafi"
 
 # JWT
 JWT_SECRET="your-secret-key"

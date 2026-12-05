@@ -54,12 +54,14 @@ NODE_ENV=production
 BACKEND_PORT=3001
 BACKEND_HOST=0.0.0.0
 DATABASE_URL=postgresql://... (copiée de la DB)
+DIRECT_URL=postgresql://... (URL directe de la même DB)
 JWT_SECRET=une-clé-très-secrète-et-longue-ici
 FRONTEND_URL=https://votre-domain.com
 ```
 
 **Important**: 
 - `DATABASE_URL` doit être l'URL de la base de données Render
+- `DIRECT_URL` doit pointer vers la même base que `DATABASE_URL` (pour Prisma Migrate)
 - `JWT_SECRET` doit être une clé forte et unique (minimum 32 caractères)
 - `FRONTEND_URL` est l'URL de votre frontend (localhost:3000 en dev, votre domaine en prod)
 

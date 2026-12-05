@@ -8,7 +8,11 @@ npm install
 ```
 
 ### 2. Configuration de l'environnement
-Le fichier `.env.local` contient déjà une DATABASE_URL. Complétez-le avec:
+Le fichier `.env` à la racine contient la connexion PostgreSQL de développement. Prisma CLI
+lit ce fichier automatiquement. Pour Supabase,
+utilisez l'URL de session pooler comme `DATABASE_URL` si elle est disponible, et l'URL
+Direct comme `DIRECT_URL`. Pour un premier test, les deux peuvent pointer vers la même URL
+Direct. Elles doivent toujours cibler la même base.
 
 ```env
 # Trouvez et modifiez ces lignes:
@@ -26,7 +30,7 @@ npm run prisma:deploy
 npm run prisma:generate
 ```
 
-`npm run build:backend` régénère le client Prisma et compile le backend, mais n'applique pas les migrations. En local, vérifiez d'abord que `DATABASE_URL` pointe bien vers la base de développement prévue, puis lancez `npm run prisma:deploy` et redémarrez le backend. Cette commande ne réinitialise pas la base. Si Prisma signale un historique incohérent ou demande une réinitialisation, arrêtez-vous et vérifiez la base ciblée au lieu d'utiliser `prisma migrate reset`.
+`npm run build:backend` régénère le client Prisma et compile le backend, mais n'applique pas les migrations. En local, vérifiez d'abord que `DATABASE_URL` et `DIRECT_URL` pointent vers la base de développement prévue, puis lancez `npm run prisma:deploy` et redémarrez le backend. Cette commande ne réinitialise pas la base. Si Prisma signale un historique incohérent ou demande une réinitialisation, arrêtez-vous et vérifiez la base ciblée au lieu d'utiliser `prisma migrate reset`.
 
 ### 4. Lancer le serveur
 ```bash
@@ -84,7 +88,8 @@ Ouvrez http://localhost:3001/health pour vérifier que le serveur fonctionne.
 | `JWT_SECRET` | N/A | Clé secrète JWT (générez une longue chaîne aléatoire) |
 | `JWT_EXPIRATION` | 7d | Durée de vie des tokens |
 | `FRONTEND_URL` | http://localhost:3000 | URL du frontend (pour CORS) |
-| `DATABASE_URL` | Neon PostgreSQL | Connexion à la base de données |
+| `DATABASE_URL` | PostgreSQL Supabase ou Neon | Connexion utilisée par l'application |
+| `DIRECT_URL` | Même base que `DATABASE_URL` | Connexion directe utilisée par Prisma pour les migrations |
 
 ### Structure des dossiers
 
@@ -220,7 +225,7 @@ npm run start:backend
 ## 🐛 Troubleshooting
 
 ### Erreur: "Database closed"
-- Vérifiez `DATABASE_URL` dans `.env.local`
+- Vérifiez `DATABASE_URL` et `DIRECT_URL` dans `.env`
 - Assurez-vous que PostgreSQL est accessible
 - Créez une migration: `npm run prisma:migrate`
 
@@ -229,7 +234,7 @@ npm run start:backend
 - Assurez-vous il ne y a pas de port supprimer (http://localhost:3000, pas http://localhost:3000/)
 
 ### Erreur: "JWT verify failed"
-- Vérifiez que `JWT_SECRET` est défini dans `.env.local`
+- Vérifiez que `JWT_SECRET` est défini dans `.env`
 - Le secret doit être le même entre les appels
 
 ### Port 3001 déjà en utilisation
@@ -538,7 +543,7 @@ npx prisma migrate status
 
 ### Connection refused
 - Verify PostgreSQL is running: `psql -l`
-- Check DATABASE_URL in .env.local
+- Check DATABASE_URL and DIRECT_URL in .env
 - Test connection: `psql $DATABASE_URL`
 
 ### Prisma Client not generating

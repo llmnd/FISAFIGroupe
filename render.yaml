@@ -17,6 +17,10 @@ services:
         fromDatabase:
           name: fisafi-db
           property: connectionString
+      - key: DIRECT_URL
+        fromDatabase:
+          name: fisafi-db
+          property: connectionString
       - key: JWT_SECRET
         sync: false
       - key: FRONTEND_URL
